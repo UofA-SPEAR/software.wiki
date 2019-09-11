@@ -38,6 +38,23 @@ Note that from this point on, all commands should be run on the linux system (VM
 
 ## 1. Use git to clone the software repo
 
+The software repository on github is the main repo for high-level software on our rover.
+
+You can clone this repo with the following command:
+
+```bash
+git clone https://github.com/UofA-SPEAR/software.git
+```
+
+This will create a local copy of the repo on your computer. This copy will be located in a new directory called `software`.
+Once you have cloned the repo, enter the `software` directory as follows:
+
+```bash
+cd software
+```
+
+Now you should be able to run `ls` and see the contents of the software repo.
+
 ## 2. Install and set up Docker
 
 ## 3. Write a simple ROS node
