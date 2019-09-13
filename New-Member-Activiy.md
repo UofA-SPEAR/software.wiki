@@ -70,6 +70,8 @@ Create 2 simple ROS nodes by following our tutorial [here](https://github.com/Uo
 
 ## 4. Push to github and create a pull request
 
+TODO
+
 ## Further Resources
 
 ### Languages
