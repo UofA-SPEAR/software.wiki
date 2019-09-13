@@ -70,7 +70,78 @@ Create 2 simple ROS nodes by following our tutorial [here](https://github.com/Uo
 
 ## 4. Push to github and create a pull request
 
-TODO
+Pull requests are how you can contribute code to our github repository.
+In this step, you will create a pull request containing the new nodes that you just created.
+
+Pull requests are how you can contribute code to our github repository.
+In this step, you will create a pull request containing the new nodes that you just created.
+Since this is just an exercise, we will not actually accept or merge your pull request, however you will go through all the steps up until your pull request would get merged.
+
+Before we make a pull request, we will create a new branch of the git repository to store our changes before they are merged into the master branch.
+(See [this](https://guides.github.com/introduction/flow/) guide for more information about the github workflow.)
+
+On the system where you cloned the git repo, open a terminal and enter the `software` directory.
+
+Now run this command:
+
+```bash
+git status
+```
+
+You should see something like this:
+
+```
+On branch master
+Your branch is up to date with 'origin/master'.
+
+Untracked files:
+  (use "git add <file>..." to include in what will be committed)
+	spear_rover/nodes/listener.py
+	spear_rover/nodes/talker.py
+
+nothing added to commit but untracked files present (use "git add" to track)
+```
+
+To create a new branch, run this command (replacing \<your name\> with your first name):
+
+```bash
+git checkout -b new-member-<your name>
+```
+
+This will create a new branch called `new-member-<your name>`.
+
+Previously, we ran `git status` and saw that under `Untracked files`, git was notifying us that there are 2 new files which we haven't started tracking with git yet.
+
+To get git to track these files, run the following 2 commands:
+
+```bash
+git add -A
+git commit -m "Add simple publisher and subcriber"
+```
+
+The `git add -A` command will tell git which files we want to commit.
+The `-A` flag adds every new or recently edited file in the repo.
+The `git commit` command makes a commit which is essentially a snapshot of the changes you just made.
+
+At this point, the local copy of the git repo will have the new commit but the remote github will not.
+To get the changes you made onto github, we must make a push:
+
+```bash
+git push -u origin new-member-<your name>
+```
+
+Now your commit and new branch have been sent to github.
+
+Next, go to the github repo in your browser: https://github.com/UofA-SPEAR/software
+
+Click on the "Pull Requests" tab, then click on the "New Pull Request" button.
+
+Set "base: master" and "compare: new-member-\<your name\>".
+This means that you are requesting the commits from your branch to be applied to master.
+
+Once you have set the base and compare branches, click "Create pull request".
+
+You are now done the new member activity!
 
 ## Further Resources
 
