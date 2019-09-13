@@ -211,4 +211,59 @@ This simply runs the `listener` function.
 
 ## Running everything
 
-TODO
+Now that we've finished editing the files outside of the Docker container, we are ready to run everything inside the container.
+
+First, start the Docker container by running our script in the main `software` directory:
+
+```bash
+./run-docker
+```
+
+We will use tmux to allow us to run multiple terminal windows inside the Docker container.
+Create a new tmux session simply by running this command in the container:
+
+```bash
+tmux
+```
+
+After you do that, you should see a yellow bar appear at the bottom of your terminal.
+
+Here is a crash course on tmux:
+* In tmux, we can create new terminal windows by hitting "Ctrl-b" then "c".
+* To switch between windows, hit "Ctrl-b", then the number of the window.
+  * For example, to go to the first window (usually numbered 0), hit "Ctrl-b" then "0".
+* To close a tmux window, simply hit "Ctrl-d"
+
+Feel free to google tmux tutorials if you would like to learn more.
+Also see the "Further Resources" section of the main new member activity page.
+
+In this first tmux window, run the following command:
+
+```bash
+roscore
+```
+
+This starts the base part of a ROS system.
+We must run `roscore` before running our own nodes.
+
+Leave `roscore` running and open a new tmux window.
+In this window, run the publisher as follows:
+
+```bash
+rosrun spear_rover talker.py
+```
+
+Leave that running.
+Open a third tmux window.
+Now run the subscriber:
+
+```bash
+rosrun spear_rover listener.py
+```
+
+You should see the listener node print out the messages it received from the talker node.
+
+You can stop any ROS node by hitting "Ctrl-c" in the terminal in which you ran the node.
+
+Congratulations!
+You have written and run your first 2 ROS nodes!
