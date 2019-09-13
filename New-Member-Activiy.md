@@ -91,3 +91,7 @@ TODO
 ### Git and GitHub
 
 * GitHub guides: https://guides.github.com/
+
+### Tmux
+
+* tmux cheat sheet: https://gist.github.com/MohamedAlaa/2961058
