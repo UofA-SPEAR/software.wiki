@@ -64,7 +64,9 @@ You can learn more about Docker [here](https://www.docker.com/resources/what-con
 
 TODO: link to instructions for each OS and main README
 
-## 3. Write a simple ROS node
+## 3. Write a simple ROS publisher and subscriber
+
+Create 2 simple ROS nodes by following our tutorial [here](https://github.com/UofA-SPEAR/software/wiki/ROS-publisher-and-subscriber).
 
 ## 4. Push to github and create a pull request
 
