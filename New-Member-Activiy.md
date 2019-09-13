@@ -57,6 +57,13 @@ Now you should be able to run `ls` and see the contents of the software repo.
 
 ## 2. Install and set up Docker
 
+We run all our software inside a Docker container.
+Docker containers are kinda like virtual machines except they are much more lightweight.
+Docker will take care of installing ROS and all the neccessary dependencies for our code.
+You can learn more about Docker [here](https://www.docker.com/resources/what-container)
+
+TODO: link to instructions for each OS and main README
+
 ## 3. Write a simple ROS node
 
 ## 4. Push to github and create a pull request
