@@ -1,7 +1,5 @@
 # How to write a simple ROS publisher and subscriber
 
-TODO: write instructions for editing on host and compiling in contaiin container.
-
 We are going to create 2 ROS nodes.
 A "node" in ROS is a small program that is used to accomplish a specific task.
 One node will be a publish messages, and the other will listen to those messages.
