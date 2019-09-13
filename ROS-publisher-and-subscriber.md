@@ -117,4 +117,98 @@ It just prints out the message you created to the terminal.
         rate.sleep()
 ```
 
-Finally, this line causes the loop to wait momentarily so that the node does not publish faster than the rate we specified earlier.
+This line causes the loop to wait momentarily so that the node does not publish faster than the rate we specified earlier.
+
+```python
+if __name__ == "__main__":
+    try:
+        talker()
+    except rospy.ROSInterruptException:
+        pass
+```
+
+These lines simply run the `talker` function we wrote.
+Don't worry too much about them right now.
+
+## Subscriber
+
+Now we will create another node to listen to messages from the talker node.
+
+Create another file in `software/spear_rover/nodes` called `listener.py`.
+
+Paste in the following code:
+
+```python
+#!/usr/bin/env python
+import rospy
+from std_msgs.msg import String
+
+def callback(data):
+    rospy.loginfo(rospy.get_caller_id() + "I heard %s", data.data)
+
+def listener():
+    rospy.init_node('listener', anonymous=True)
+
+    rospy.Subscriber("my_topic", String, callback)
+
+    rospy.spin()
+
+if __name__ == '__main__':
+    listener()
+```
+
+Again, make sure the file is executable by running this:
+
+```bash
+chmod +x talker.py
+```
+
+## Explanation of subscriber code
+
+```python
+#!/usr/bin/env python
+import rospy
+from std_msgs.msg import String
+```
+
+These lines do the same things as they did in the publisher.
+
+```python
+def callback(data):
+```
+
+This line defines a function called `callback`.
+"Callback" functions are functions that are called after something happens.
+In the case of ROS subscribers, callbacks are called after every message is received.
+
+
+```python
+    rospy.loginfo(rospy.get_caller_id() + "I heard %s", data.data)
+```
+
+All our callback function will do it print out messages it hears.
+That's what that line does.
+
+```python
+def listener():
+    rospy.init_node('listener', anonymous=True)
+
+    rospy.Subscriber("my_topic", String, callback)
+
+    rospy.spin()
+```
+
+This function called `listener` creates and registers a new ROS node and subscribes it to the topic called `my_topic`.
+Note that this must be the same topic name that we published to.
+The call to `rospy.spin()` keeps the node running and listening for messages (since a python program would normally just exit immediately).
+
+```python
+if __name__ == '__main__':
+    listener()
+```
+
+This simply runs the `listener` function.
+
+## Running everything
+
+TODO
