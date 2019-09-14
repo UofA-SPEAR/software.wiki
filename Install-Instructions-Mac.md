@@ -2,19 +2,9 @@
 
 This will walk you through installing Docker on Mac.
 
-## Install Docker Toolbox
-
-For our software, you will need to use the older "Docker Toolbox" package instead of the new "Docker Desktop" package. This is because we will run Docker inside a linux VirtualBox VM in order to run GUI applications by forwarding to the VM's x server.
-
-Follow the instructions here to install Docker Toolbox.
-
-Note that you don't have to reinstall VirtualBox if you already have it.
-
-https://docs.docker.com/toolbox/toolbox_install_mac/
-
 ## Create a linux VM in VirtualBox
 
-If you already have a linux VM in VirtualBox, then you can skip this step.
+If you already have a linux VM in VirtualBox or VMWare, then you can skip this step.
 
 Otherwise, here is a tutorial to create a Ubuntu VM in VirtualBox on Mac:
 https://www.dev2qa.com/how-to-install-ubuntu-on-virtualbox-mac/:
