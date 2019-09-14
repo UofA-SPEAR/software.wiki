@@ -36,9 +36,6 @@ Create 2 simple ROS nodes by following our tutorial [here](https://github.com/Uo
 
 Pull requests are how you can contribute code to our github repository.
 In this step, you will create a pull request containing the new nodes that you just created.
-
-Pull requests are how you can contribute code to our github repository.
-In this step, you will create a pull request containing the new nodes that you just created.
 Since this is just an exercise, we will not actually accept or merge your pull request, however you will go through all the steps up until your pull request would get merged.
 
 Before we make a pull request, we will create a new branch of the git repository to store our changes before they are merged into the master branch.
