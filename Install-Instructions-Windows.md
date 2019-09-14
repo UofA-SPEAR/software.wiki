@@ -42,7 +42,7 @@ From this point, you should be able to follow the instructions in the main READM
 
 https://github.com/UofA-SPEAR/software
 
-Start at "Docker setup and install instructions".
+Start at "Docker setup and install instructions" and go until "Run Docker container interactively".
 Run the listed commands in your linux VM.
 Note that whenever the README refers to a "host" machine or system, this refers to your linux VM, not your Windows system.
 
