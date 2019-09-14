@@ -214,7 +214,7 @@ Now that we've finished editing the files outside of the Docker container, we ar
 First, start the Docker container by running our script in the main `software` directory:
 
 ```bash
-./run-docker
+./run-docker.bash
 ```
 
 We will use tmux to allow us to run multiple terminal windows inside the Docker container.
