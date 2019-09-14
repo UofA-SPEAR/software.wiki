@@ -12,63 +12,27 @@ We use ROS for nearly all the software on the rover.
 Don't be afraid to ask lots of questions, especially if you get stuck!
 Also refer to the "Further Resources" section at the bottom of this page if you want to learn more about a specific skill such as using the terminal.
 
-## 0. Prerequisites
-
-You will need to have some sort of Linux operating system.
-This can either be a native install or a virtual machine.
-A native installation is preferable (performance will be much better) but a VM will do.
-Any Linux distribution should work as long as you can install Docker on it.
-
-If you want to use a virtual machine, here is a tutorial for setting one up in virtualbox on a windows host system:
-https://www.lifewire.com/run-ubuntu-within-windows-virtualbox-2202098
-
-You can google for similar tutorials for MacOS or other host operating systems.
-
-You will need to install git on your linux system (VM or native).
-On Ubuntu, this can be done as follows:
-
-```bash
-sudo apt-get install git
-```
-
-To install git on other distros see the [git website](https://git-scm.com/book/en/v2/Getting-Started-Installing-Git).
-
-Once you have some sort of linux system running with git installed, you are ready to move onto the next step.
-Note that from this point on, all commands should be run on the linux system (VM or native).
-
-## 1. Use git to clone the software repo
-
-The software repository on github is the main repo for high-level software on our rover.
-
-You can clone this repo with the following command:
-
-```bash
-git clone https://github.com/UofA-SPEAR/software.git
-```
-
-This will create a local copy of the repo on your computer. This copy will be located in a new directory called `software`.
-Once you have cloned the repo, enter the `software` directory as follows:
-
-```bash
-cd software
-```
-
-Now you should be able to run `ls` and see the contents of the software repo.
-
-## 2. Install and set up Docker
+## 1. Install and Set Up Docker
 
 We run all our software inside a Docker container.
 Docker containers are kinda like virtual machines except they are much more lightweight.
 Docker will take care of installing ROS and all the neccessary dependencies for our code.
 You can learn more about Docker [here](https://www.docker.com/resources/what-container)
 
-TODO: link to instructions for each OS and main README
+If you have a native linux installation, simply follow the instructions in the main README of the software repository starting at "Docker setup and install instructions".
 
-## 3. Write a simple ROS publisher and subscriber
+The main software repo is here: https://github.com/UofA-SPEAR/software
+
+If you are running a linux virtual machine in either Mac or Windows see these pages for instructions:
+
+* [Install Instructions for Mac](https://github.com/UofA-SPEAR/software/wiki/Install-Instructions-Mac)
+* [Install Instructions for Windows](https://github.com/UofA-SPEAR/software/wiki/Install-Instructions-Windows)
+
+## 2. Write a simple ROS publisher and subscriber
 
 Create 2 simple ROS nodes by following our tutorial [here](https://github.com/UofA-SPEAR/software/wiki/ROS-publisher-and-subscriber).
 
-## 4. Push to github and create a pull request
+## 3. Push to github and create a pull request
 
 Pull requests are how you can contribute code to our github repository.
 In this step, you will create a pull request containing the new nodes that you just created.
