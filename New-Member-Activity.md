@@ -19,7 +19,8 @@ Docker containers are kinda like virtual machines except they are much more ligh
 Docker will take care of installing ROS and all the neccessary dependencies for our code.
 You can learn more about Docker [here](https://www.docker.com/resources/what-container)
 
-If you have a native linux installation, simply follow the instructions in the main README of the software repository starting at "Docker setup and install instructions".
+If you have a native linux installation, simply follow the instructions in the main README of the software repository starting at "Docker setup and install instructions" up to "Run Docker container interactively".
+If you can run a Docker container using the run script, you are done this step.
 
 The main software repo is here: https://github.com/UofA-SPEAR/software
 
