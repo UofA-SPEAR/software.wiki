@@ -158,7 +158,7 @@ if __name__ == '__main__':
 Again, make sure the file is executable by running this:
 
 ```bash
-chmod +x talker.py
+chmod +x listener.py
 ```
 
 ## Explanation of subscriber code
