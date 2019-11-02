@@ -1,6 +1,6 @@
 # How to Add Dependencies
 
-There are different ways that dependencies should be added depending on whether they are a ROS package or Ubuntu package installed with apt.
+There are different ways that dependencies should be added depending on whether the dependecies are ROS packages or Ubuntu package installed with apt.
 
 ## Temporarily installing a ROS package dependency
 
