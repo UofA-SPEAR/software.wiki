@@ -15,6 +15,7 @@ For example, if you wanted to install the ROS package `move_base`, you would use
 apt-get install ros-kinetic-move-base
 ```
 
+Note that packages you install with apt while a docker container is running will *not* remain installed after you stop and start the container again.
 If you decide that the ROS package should be installed permanently, follow the instructions below.
 
 ## Dependency is a ROS package
