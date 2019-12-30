@@ -1,4 +1,4 @@
-![](doc/launch-files.gv.svg)
+![](https://github.com/UofA-SPEAR/software/blob/master/doc/launch-files.gv.svg)
 
 The launch files in `spear_rover` and `spear_simulator` are organized into a tree-like hierarchy.
 At the top, `spear_rover/drive.launch` launches everything which needs to run on the rover to drive it around manually, and `spear_rover/navigate.launch` launches everything which needs to run on the rover for autonomous navigation.
