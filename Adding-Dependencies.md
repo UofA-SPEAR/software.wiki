@@ -36,3 +36,6 @@ See [this](http://wiki.ros.org/catkin/package.xml) documentation for details abo
 
 In this case, add the package to `spear-env.Dockerfile` as part of the `apt-get install` command.
 You will need to rebuild the `spear-env` image in order for the changes to take effect.
+
+At present, you will also have to add the package to `Vagrantfile` to ensure it is installed within the VMs.
+This should change in the future, though.
