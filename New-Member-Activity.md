@@ -12,22 +12,26 @@ We use ROS for nearly all the software on the rover.
 Don't be afraid to ask lots of questions, especially if you get stuck!
 Also refer to the "Further Resources" section at the bottom of this page if you want to learn more about a specific skill such as using the terminal.
 
-## 1. Install and Set Up Docker
+## 1. Set up the development environment
 
-We run all our software inside a Docker container.
+You can develop either from a docker container or from a virtual machine.
+
+### Docker
+
+The recommended way to run all our software is inside a Docker container.
 Docker containers are kinda like virtual machines except they are much more lightweight.
-Docker will take care of installing ROS and all the neccessary dependencies for our code.
+Docker will take care of installing ROS and all the necessary dependencies for our code.
+The downside is you will need Linux in order to display GUI applications running from inside the container.
 You can learn more about Docker [here](https://www.docker.com/resources/what-container)
 
-If you have a native linux installation, simply follow the instructions in the main README of the software repository starting at "Docker setup and install instructions" up to "Run Docker container interactively".
-If you can run a Docker container using the run script, you are done this step.
+See [the readme](https://github.com/UofA-SPEAR/software#docker-setup-and-install-instructions) for setup instructions.
 
-The main software repo is here: https://github.com/UofA-SPEAR/software
+### Virtual machine
 
-If you are running a linux virtual machine in either Mac or Windows see these pages for instructions:
+If you are running Windows and don't want to dual-boot Linux (due to space constraints, for example), you can develop within a VM.
+We use [Vagrant](https://www.vagrantup.com/) which takes care of installing the necessary dependencies within the VM.
 
-* [Install Instructions for Mac](https://github.com/UofA-SPEAR/software/wiki/Install-Instructions-Mac)
-* [Install Instructions for Windows](https://github.com/UofA-SPEAR/software/wiki/Install-Instructions-Windows)
+See [the readme](https://github.com/UofA-SPEAR/software#virtual-machine-setup-and-install-instructions) for setup instructions.
 
 ## 2. Write a simple ROS publisher and subscriber
 
