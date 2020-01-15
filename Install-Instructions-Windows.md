@@ -1,5 +1,7 @@
 # Install Instructions Windows
 
+*Note -- the readme now contains [instructions](https://github.com/UofA-SPEAR/software#virtual-machine-setup-and-install-instructions) for installing the code on a virtual machine, which supersede these.*
+
 This will walk you through installing Docker on windows.
 
 ## Create a linux VM in VirtualBox
