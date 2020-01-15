@@ -209,12 +209,14 @@ This simply runs the `listener` function.
 
 ## Running everything
 
+This next section assumes you are using Docker. If you are using a virtual machine or a native install, open a terminal to the main `software` directory and skip to the bit where you run `roscore`. Instead of using `tmux`, you can just open new terminal windows.
+
 Now that we've finished editing the files outside of the Docker container, we are ready to run everything inside the container.
 
-First, start the Docker container by running our script in the main `software` directory:
+First, start the Docker container the following in the main `software` directory:
 
 ```bash
-./run-docker.bash
+docker-compose run spear
 ```
 
 We will use tmux to allow us to run multiple terminal windows inside the Docker container.
