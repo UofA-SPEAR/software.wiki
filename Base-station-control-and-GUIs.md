@@ -17,7 +17,7 @@ The individual states are defined in the [spear_flexbe_states](https://github.co
 
 ![](images/flexbe.png)
 
-### spearMTC
+### spearMCT
 
 An OpenMCT plugin to display rover diagnostics such as battery or GPS position.
 Currently a work in progress.
