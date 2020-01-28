@@ -12,7 +12,7 @@ The navigation stack is a complicated and highly configurable piece of software,
 The navigation stack outputs [Twist](https://docs.ros.org/melodic/api/geometry_msgs/html/msg/Twist.html) messages to the topic `/rover_diff_drive_controller/cmd_vel` describing how the rover should move.
 It is not responsible for determining how exactly the wheels should turn in order to perform this movement.
 
-For more details, see the launch file[move_base.launch](https://github.com/UofA-SPEAR/software/blob/master/spear_rover/launch/move_base.launch) in the `spear_rover` package, as well as the configuration files in [spear_rover/config/move_base](https://github.com/UofA-SPEAR/software/tree/master/spear_rover/config/move_base).
+For more details, see the launch file [move_base.launch](https://github.com/UofA-SPEAR/software/blob/master/spear_rover/launch/move_base.launch) in the `spear_rover` package, as well as the configuration files in [spear_rover/config/move_base](https://github.com/UofA-SPEAR/software/tree/master/spear_rover/config/move_base).
 
 ## Localization
 
