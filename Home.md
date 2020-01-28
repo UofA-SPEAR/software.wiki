@@ -11,5 +11,6 @@ High-level documentation:
 
 - [Launch file structure](https://github.com/UofA-SPEAR/software/wiki/Launch-file-structure)
 - [Navigation and localization](https://github.com/UofA-SPEAR/software/wiki/Navigation-and-localization)
+- [Base station control and GUIs](https://github.com/UofA-SPEAR/software/wiki/Base-station-control-and-GUIs)
 - [XML formatting and linting](https://github.com/UofA-SPEAR/software/wiki/XML-Formatting-and-Linting)
 
