@@ -16,3 +16,13 @@ FlexBE provides a graphical interface to define state machines for autonomous na
 The individual states are defined in the [spear_flexbe_states](https://github.com/UofA-SPEAR/software/tree/master/spear_behaviors/spear_flexbe_states) package.
 
 ![](images/flexbe.png)
+
+### spearMTC
+
+An OpenMCT plugin to display rover diagnostics such as battery or GPS position.
+Currently a work in progress.
+
+### Rover map view
+
+This is a [React](https://reactjs.org/) app which displays the rover and predefined waypoints on a Google Map.
+It was made in about three hours during CIRC 2019, is pretty rough around the edges, and will be deprecated once the diagnostics GUI is finished.
