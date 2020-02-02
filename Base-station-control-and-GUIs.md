@@ -22,7 +22,7 @@ Some additional notes about how FlexBE works
 - The code is split into the *onboard* part which runs on the rover and the *app* part which runs at the base station
 - If the source code for a state is changed, FlexBE does not recognize the change until `behavior_onboard.launch` is re-started. Stopping and re-starting the behavior from the app is not sufficient.
 - Each FlexBE state in a behavior runs in the same process and likely in the same thread (nested behaviors are the same). Again, this is tied to the lifetime of the onboard part and does not change if the behavior is stopped and re-started.
-- It appears that FlexBE onboard just imports the files containing the states normally, and doesn't do any sort of black magic to re-import them for nested behaviors or anything. One consequence of this is that one can define a global variable in a file somewhere and just import it to easily share information between states in a way which persists across nested behaviors, behavior stop/erstart, etc.
+- It appears that FlexBE onboard just imports the files containing the states normally, and doesn't do any sort of black magic to re-import them for nested behaviors or anything. One consequence of this is that one can define a global variable in a file somewhere and just import it from multiple places to easily share information between states in a way which persists across nested behaviors, behavior stop/re-start, etc.
 
 ### spearMCT
 
