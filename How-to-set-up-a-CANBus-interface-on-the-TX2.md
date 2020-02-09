@@ -63,7 +63,7 @@ Or, use the `setup-can.bash` script on the desktop.
 
 ## Using CAN with Docker
 
-TBD. Johann needs to do some hard-core googling first.
+[See this section in the README.md](https://github.com/UofA-SPEAR/software#run-with-canbus-support).
 
 ## Installing uavcan gui tool
 
