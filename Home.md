@@ -14,4 +14,5 @@ High-level documentation:
 - [Base station control and GUIs](https://github.com/UofA-SPEAR/software/wiki/Base-station-control-and-GUIs)
 - [XML formatting and linting](https://github.com/UofA-SPEAR/software/wiki/XML-Formatting-and-Linting)
 - [Setting up CANBus on the TX2](https://github.com/UofA-SPEAR/software/wiki/How-to-set-up-a-CANBus-interface-on-the-TX2)
+- [Using CANBus inside Docker](https://github.com/UofA-SPEAR/software/wiki/Using-CANBus-inside-Docker)
 
