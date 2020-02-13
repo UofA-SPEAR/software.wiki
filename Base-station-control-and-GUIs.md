@@ -24,6 +24,8 @@ Some additional notes about how FlexBE works
 - Each FlexBE state in a behavior runs in the same process and likely in the same thread (nested behaviors are the same). Again, this is tied to the lifetime of the onboard part and does not change if the behavior is stopped and re-started.
 - It appears that FlexBE onboard just imports the files containing the states normally, and doesn't do any sort of black magic to re-import them for nested behaviors or anything. One consequence of this is that one can define a global variable in a file somewhere and just import it from multiple places to easily share information between states in a way which persists across nested behaviors, behavior stop/re-start, etc.
 
+`spear_station` contains a launch file which can be used to run the FlexBE app (`spear_station/flexbe.launch`).
+
 ### spearMCT
 
 An OpenMCT plugin to display rover diagnostics such as battery or GPS position.
