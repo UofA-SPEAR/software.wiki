@@ -15,4 +15,5 @@ High-level documentation:
 - [XML formatting and linting](https://github.com/UofA-SPEAR/software/wiki/XML-Formatting-and-Linting)
 - [Setting up CANBus on the TX2](https://github.com/UofA-SPEAR/software/wiki/How-to-set-up-a-CANBus-interface-on-the-TX2)
 - [Using CANBus inside Docker](https://github.com/UofA-SPEAR/software/wiki/Using-CANBus-inside-Docker)
+- [Connecting to the rover wirelessly](https://github.com/UofA-SPEAR/software/wiki/Connecting-to-the-rover-wirelessly)
 
