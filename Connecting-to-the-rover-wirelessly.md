@@ -23,6 +23,6 @@ The routers are configured as follows:
 We plan to eventually route all communication between the rover and the base station to nimbro_topic_transport, which directly sends ros topics over a network (ros can also do this automatically but nimbro_topic_transport gives more control over the process). Currently however we just run ros nodes on both the base station and the rover (over ssh) and use ROS_MASTER_URI to tell ros where to send the topics. To set this up,
 
 - **At the base station**, `ROS_MASTER_URI` should be `http://192.168.1.61:11311` and `ROS_IP` should be the IP address of the laptop.
-- **At the rover**, `ROS_MASTER_URI should be `http://192.168.1.61:11311` and `ROS_IP` should be `192.168.1.61` (of course, these would change if the tx2 IP address changed).
+- **At the rover**, `ROS_MASTER_URI` should be `http://192.168.1.61:11311` and `ROS_IP` should be `192.168.1.61` (of course, these would change if the tx2 IP address changed).
 
 Ideally, these environment variables should be set up by `docker-compose.yml` or `unpack.sh`. In practice, until we improve the code you should probably double-check before running things.
