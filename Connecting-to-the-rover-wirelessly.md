@@ -76,7 +76,7 @@ Now run everything needed for drive using
 Since this launch file launches *rqt_robot_steering*, a GUI should appear with sliders for linear and angular velocities.
 You can move these sliders around to make sure the wheels work as expected.
 
-> If not, and in the absence of an obvious error in `drive.launch`, there is probably a firmware issue in the wheel drivers (e.g. they are not configured).
+> If not, and in the absence of an obvious error in `drive.launch`, there is probably a firmware issue in the wheel drivers (e.g. they are not configured properly).
 
 The rover can technically be controlled entirely by the steering GUI, but it's pretty clunky.
 Using a joystick is far better.
