@@ -46,7 +46,10 @@ We plan to eventually route all communication between the rover and the base sta
 Ideally, these environment variables should be set up by `docker-compose.yml` or `unpack.sh`. In practice, until we improve the code you should probably double-check before running things.
 
 
-## A quick guide to running things on the rover
+## A guide to running things on the rover
+
+What follows is a guide to running the necessary code on the rover to perform drive tests.
+This illustrates the general ideas behind connecting to the rover and running ROS nodes on it.
 
 First, set up the physical and network configurations as described above.
 There is no need to redo the network configuration setup for the tx2 and the routers, so you can skip those sections.
