@@ -93,7 +93,7 @@ To verify the container has started correctly, you can
 
 Run `tmux` to start up tmux in the container, since it is useful for debugging.
 Now run `roslaunch spear_rover joystick.launch`.
-At this point, you should be able to drive the rover around by holding down the left trigger and moving the left joystick.
+You should now be able to drive the rover around by holding down the left trigger and moving the left joystick.
 
 > If at this point the wheels don't turn, but they *do* turn when using the steering GUI, something has gone wrong either in the station code or in the connection to the rover.
 > Make sure to verify the previous sections if you have not done so already.
