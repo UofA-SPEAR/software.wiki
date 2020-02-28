@@ -1,5 +1,7 @@
 We connect to the rover using two routers, one on the rover itself and one at the base station. So our connection looks like laptop <-> station router <-> rover router <-> rover.
 
+## Router and base station configuration
+
 The routers are configured as follows:
 1. **Base station router**
   - device name: SPEAR Station
