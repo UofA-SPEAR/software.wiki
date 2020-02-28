@@ -99,5 +99,5 @@ You should now be able to drive the rover around by holding down the left trigge
 > Make sure to verify the previous sections if you have not done so already.
 > For additional debugging, you might
 >  - run `rostopic echo /joy` to see if the joystick input is being received at all
->  - run `rostopic echo /joy`, and make sure the left trigger and horizontal/vertical axis of the left joystick map to the correct buttons/axis (if not, you will have to change some parameters in `joystick.launch`)
+>  - run `rostopic echo /joy`, and make sure the left trigger and horizontal/vertical axes of the left joystick map to the correct buttons/axes (if not, you will have to change some parameters in `joystick.launch`)
 >  - run `rostopic echo /rover_diff_drive_controller/cmd_vel` to verify that joystick inputs are being correctly translated to drive commands
