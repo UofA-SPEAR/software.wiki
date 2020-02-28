@@ -76,3 +76,27 @@ Since this launch file launches *rqt_robot_steering*, a GUI should appear with s
 You can move these sliders around to make sure the wheels work as expected.
 
 > If not, and in the absence of an obvious error in `drive.launch`, there is probably a firmware issue in the wheel drivers (e.g. they are not configured).
+
+The rover can technically be controlled entirely by the steering GUI, but it's pretty clunky.
+Using a joystick is far better.
+To get started, plug the DualShock 3 controller into your laptop.
+If all four red lights on the controller are flashing, it is not connected.
+Press the central button to connect (once it is connected, only a single red light will be on).
+To verify it is connected, run `ls /dev/input/js*` to list all connected joysticks.
+
+Since the joystick is connected to your laptop and not to the rover, the joystick code needs to run locally.
+Start up a docker container by running `docker-compose run spear` from the `software` directory.
+To verify the container has started correctly, you can
+  - run `ls /dev/input/js*` to make sure the joystick is visible within the container
+  - run `echo $ROS_MASTER_URI` and `echo $ROS_IP` to ensure they have been set correctly as per the previous section
+
+Run `tmux` to start up tmux in the container, since it is useful for debugging.
+Now run `roslaunch spear_rover joystick.launch`.
+At this point, you should be able to drive the rover around by holding down the left trigger and moving the left joystick.
+
+> If at this point the wheels don't turn, but they *do* turn when using the steering GUI, something has gone wrong either in the station code or in the connection to the rover.
+> Make sure to verify the previous sections if you have not done so already.
+> For additional debugging, you might
+>  - run `rostopic echo /joy` to see if the joystick input is being received at all
+>  - run `rostopic echo /joy`, and make sure the left trigger and horizontal/vertical axis of the left joystick map to the correct buttons/axis (if not, you will have to change some parameters in `joystick.launch`)
+>  - run `rostopic echo /rover_diff_drive_controller/cmd_vel` to verify that joystick inputs are being correctly translated to drive commands
