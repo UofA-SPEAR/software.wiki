@@ -1,4 +1,22 @@
-We connect to the rover using two routers, one on the rover itself and one at the base station. So our connection looks like laptop <-> station router <-> rover router <-> rover.
+
+
+## Wiring
+
+**TODO: add pictures**
+
+The simplest way to connect a laptop to the rover is to directly connect each to an Ethernet cable.
+This will work as long as the laptop has a static IP address on the 192.168.1.X subnet, which it will be if you have followed the configuration instructions above.
+
+However, it is generally more convenient to connect to the rover wirelessly.
+We do this using two routers, one on the rover itself and one at the base station.
+So our connection looks like laptop <-> station router <-> rover router <-> rover.
+
+In detail, you will need to:
+- **At the base station**: Plug in the PoE injector to a wall socket.
+  Connect the base station router Ethernet cable to the port labeled `POE` on the PoE injector.
+  Connect an Ethernet cable between the laptop and the port labeled `LAN` on the PoE injector.
+- **At the rover**: Make sure the 3S battery is connected so the tx2 and router have power. Connect the tx2 to its power cable and turn it on (nominally you do this by pressing button nearest the green board once, but in practice you will probably have to mash buttons a bit before it turns on). Connect the Ethernet cable from the on-rover PoE injector to the tx2 (the router should already be connected).
+
 
 ## Router and base station configuration
 
@@ -17,7 +35,7 @@ The routers are configured as follows:
   - ssid: SPEAR
   - ip address: 192.168.1.21
   - username/password: see the appropriate file on google drive
-3. **Laptop**: the laptop is connected to the base station router via ethernet. In Ubuntu 18.04, make a new wired network configuration (under "Network" in settings) with IPv4 method `Manual`, ip address `192.168.1.<something>`, and netmask `255.255.255.0`. Change `<something>` to some number to customize your IP address to whatever you want. The code is a total mess right now so you may have to manually change `ROS_IP` in `docker-compose.yml` to this address (note -- as far as I know just using 127.0.0.1 in `docker-compose.yml` does not work).
+3. **Laptop**: the laptop is connected to the base station router via ethernet. In Ubuntu 18.04, make a new wired network configuration (under "Network" in settings) with IPv4 method `Manual`, ip address `192.168.1.<something>`, and netmask `255.255.255.0`. Change `<something>` to some number to customize your IP address to whatever you want.
 4. **Rover**: the rover connection functions almost identically to the base station connection. The tx2 right now contains a premade configuration (called `SPEAR Station` or something similar) with ip address `192.168.1.61`.
 
 > Note -- Currently connecting to the rover is only tested using the Docker configuration (with the network setup done natively in Linux). You may be able to get this working in a VM but it would require configuring the wired network connection in Windows and somehow giving the VM access to it.
@@ -28,3 +46,33 @@ We plan to eventually route all communication between the rover and the base sta
 - **At the rover**, `ROS_MASTER_URI` should be `http://192.168.1.61:11311` and `ROS_IP` should be `192.168.1.61` (of course, these would change if the tx2 IP address changed).
 
 Ideally, these environment variables should be set up by `docker-compose.yml` or `unpack.sh`. In practice, until we improve the code you should probably double-check before running things.
+
+
+## A quick guide to running things on the rover
+
+First, set up the physical and network configurations as described above.
+There is no need to redo the network configuration setup for the tx2 and the routers, so you can skip those sections.
+
+To verify this has been done correctly, you can
+  - check the LEDs on the routers, which indicate the strength of the connection between the two
+  - verify your laptop's connection to the base station router, using `ping 192.168.1.20`
+  - verify your laptop's connection to the rover router, using `ping 192.168.1.21`
+  - verify your laptop's connection to the tx2, using `ping 192.168.1.61`
+
+Now ssh into the tx2 using `ssh -X nvidia@192.168.1.61` (the password is `nvidia`), and run `tmux` so we can run multiple things at once. Start a ROS master by running `roscore`.
+
+> At this point, if `roscore` displays no output or crashes with some kind of complaint about addresses, the environment variables on the rover have not been set properly. Make sure `ROS_MASTER_URI` and `ROS_IP` are set as described earlier.
+
+Every time the tx2 reboots you will need to set up CAN.
+To do this, run the setup script with
+
+    /home/nvidia/Desktop/setup-can.bash
+
+Now run everything needed for drive using
+
+    roslaunch spear_rover drive.launch
+
+Since this launch file launches *rqt_robot_steering*, a GUI should appear with sliders for linear and angular velocities.
+You can move these sliders around to make sure the wheels work as expected.
+
+> If not, and in the absence of an obvious error in `drive.launch`, there is probably a firmware issue in the wheel drivers (e.g. they are not configured).
