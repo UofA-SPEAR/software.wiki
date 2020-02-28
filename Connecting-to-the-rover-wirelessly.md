@@ -5,8 +5,6 @@
 **TODO: add pictures**
 
 The simplest way to connect a laptop to the rover is to directly connect each to an Ethernet cable.
-This will work as long as the laptop has a static IP address on the 192.168.1.X subnet, which it will be if you have followed the configuration instructions above.
-
 However, it is generally more convenient to connect to the rover wirelessly.
 We do this using two routers, one on the rover itself and one at the base station.
 So our connection looks like laptop <-> station router <-> rover router <-> rover.
