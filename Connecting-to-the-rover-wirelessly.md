@@ -2,7 +2,9 @@
 
 ## Wiring
 
-**TODO: add pictures**
+| Router (showing LEDs) | PoE Injector (base station) | PoE Injector (rover) |
+|:---------------------:|:---------------------------:|:--------------------:|
+| ![](images/router.jpg) | ![](images/poe_injector_station.jpg) | ![](images/poe_injector_rover.jpg) |
 
 The simplest way to connect a laptop to the rover is to directly connect each to an Ethernet cable.
 However, it is generally more convenient to connect to the rover wirelessly.
