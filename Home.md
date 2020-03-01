@@ -16,4 +16,4 @@ High-level documentation:
 - [Setting up CANBus on the TX2](https://github.com/UofA-SPEAR/software/wiki/How-to-set-up-a-CANBus-interface-on-the-TX2)
 - [Using CANBus inside Docker](https://github.com/UofA-SPEAR/software/wiki/Using-CANBus-inside-Docker)
 - [Connecting to the rover wirelessly](https://github.com/UofA-SPEAR/software/wiki/Connecting-to-the-rover-wirelessly)
-
+- [Calibrating the cameras](https://github.com/UofA-SPEAR/software/wiki/Calibrating-the-cameras)
