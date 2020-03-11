@@ -6,5 +6,4 @@ The arm has several components
 - Various arm control GUIs output either `/arm/angles` directly to control the arm without IK, or output moveit's input topic to control the arm with IK
 
 Also,
-- rviz reads `/joint_states` to visualize the arm.
-
+- rviz reads `/joint_states` to visualize the arm (via `tf` or with a model if you've loaded an arm model)
