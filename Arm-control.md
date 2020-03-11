@@ -1,4 +1,4 @@
-The arm has several components
+The arm has several components (this is probably inaccurate in some way -- please update it if something is wrong)
 
 - Commands are sent to the motors over CAN using an ArrayCommand
 - `mapper.py` converts the `/arm/angles` topic and sends it out to CAN
