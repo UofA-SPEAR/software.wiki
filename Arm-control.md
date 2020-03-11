@@ -2,3 +2,5 @@ The arm has several components
 
 - Commands are sent to the motors over CAN using an ArrayCommand
 - `mapper.py` converts the `/arm/angles` topic and sends it out to CAN
+- moveit converts some input topic to `/arm/angles`
+- Various arm control GUIs output either `/arm/angles` directly to control the arm without IK, or output moveit's input topic to control the arm with IK
