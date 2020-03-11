@@ -4,3 +4,7 @@ The arm has several components
 - `mapper.py` converts the `/arm/angles` topic and sends it out to CAN
 - moveit converts some input topic to `/arm/angles`
 - Various arm control GUIs output either `/arm/angles` directly to control the arm without IK, or output moveit's input topic to control the arm with IK
+
+Also,
+- rviz reads `/joint_states` to visualize the arm.
+
