@@ -61,14 +61,14 @@ move_base:
   local_costmap:
     global_frame: odom
     ...
-    # The map uses two layers, which we choose to call "obstacle_layer" and "inflation_layer"
+    # The map uses two layers, which I choose to call "obstacle_layer" and "inflation_layer"
     plugins:
     - {name: obstacle_layer,  type: "costmap_2d::VoxelLayer"}
     - {name: inflation_layer, type: "costmap_2d::InflationLayer"}
     # Configure the layers
     obstacle_layer:
       # The obstacle layer uses a laser scan to add/remove obstacles.
-      # We choose to call the sensor "laser_scan_sensor".
+      # I choose to call the sensor "laser_scan_sensor".
       observation_sources: laser_scan_sensor
       laser_scan_sensor:
         data_type: LaserScan
