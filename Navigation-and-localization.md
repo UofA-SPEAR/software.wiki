@@ -13,7 +13,77 @@ The navigation stack is a complicated and highly configurable piece of software,
 The navigation stack outputs [Twist](https://docs.ros.org/melodic/api/geometry_msgs/html/msg/Twist.html) messages to the topic `/rover_diff_drive_controller/cmd_vel` describing how the rover should move.
 It is not responsible for determining how exactly the wheels should turn in order to perform this movement.
 
-For more details, see the launch file [move_base.launch](https://github.com/UofA-SPEAR/software/blob/master/spear_rover/launch/move_base.launch) in the `spear_rover` package, as well as the configuration files in [spear_rover/config/move_base](https://github.com/UofA-SPEAR/software/tree/master/spear_rover/config/move_base).
+### More details about move_base
+
+#### Overview of components
+
+A *costmap* is a map of the robot's environment used by `move_base`.
+A costmap is configurable mainly through its set of *layers*, but I don't know much about how that works so I'll skip it for now.
+The important thing about a costmap is that it can have various sensors associated with it, which add or remove obstacles from the map.
+
+`move_base` uses two costmaps, which are hard-coded to be called `global_costmap` and `local_costmap`.
+The `global_costmap` is used by the *planner*, which performs high-level path planning, and the `local_costmap` is used by the *controller*, which generates wheel movements to roughly follow the global plan while taking into account robot dynamics obstacles.
+The planner and the controller are more commonly known as the global planner and the local planner, respectively.
+
+By default, the global planner is `navfn/NavfnROS` and the local planner is `base_local_planner/TrajectoryPlannerROS`.
+These can be changed by setting the `base_global_planner` and `base_local_planner` parameters to `move_base`.
+
+#### Configuring and launching the components
+
+The navigation stack is launched by launching the `move_base` node with an enormous amount of parameters in various namespaces.
+Suppose that the `move_base` node launches in a namespace `/move_base`.
+Then,
+
+- Parameters of `move_base` itself (e.g. `base_local_planner`, `base_global_planner`) go under `/move_base`.
+- Parameters of the local costmap (e.g. `global_frame`, `plugins`) go under `/move_base/local_costmap`, and parameters of the global costmap go under '/move_base/global_costmap'.
+  Parameters of a specific layer of the a costmap go under `/move_base/<costmap>/<layer-name>`.
+- Parameters of the global and local planners (e.g. `allow_unknown`, `xy_goal_tolerance`) go into a namespace which depends on what planner is being used.
+  For example, if `navfn/NavfnROS` is being used as the global planner, then its parameters go under `/move_base/NavfnROS`.
+
+Here's an example (incomplete) configuration:
+
+```yaml
+move_base:
+  # Configure move_base node
+  base_local_planner: base_local_planner/TrajectoryPlannerROS
+  base_global_planner: navfn/NavfnROS
+  ...
+  # Configure local planner
+  TrajectoryPlannerROS:
+    xy_goal_tolerance: 1.0
+    yaw_goal_tolerance: 0.5
+    ...
+  # Configure global planner
+  NavfnROS:
+    allow_unknown: true
+    ...
+  # Configure local costmap
+  local_costmap:
+    global_frame: odom
+    ...
+    # The map uses two layers, which we choose to call "obstacle_layer" and "inflation_layer"
+    plugins:
+    - {name: obstacle_layer,  type: "costmap_2d::VoxelLayer"}
+    - {name: inflation_layer, type: "costmap_2d::InflationLayer"}
+    # Configure the layers
+    obstacle_layer:
+      # The obstacle layer uses a laser scan to add/remove obstacles.
+      # We choose to call the sensor "laser_scan_sensor".
+      observation_sources: laser_scan_sensor
+      laser_scan_sensor:
+        data_type: LaserScan
+        topic: /obstacles_detection/scan
+        ...
+    inflation_layer:
+      ...
+  # Configure global costmap
+  global_costmap:
+    global_frame: map
+    ...
+```
+
+In practice, this configuration is usually loaded from multiple yaml files.
+See the launch file [move_base.launch](https://github.com/UofA-SPEAR/software/blob/master/spear_rover/launch/move_base.launch) in the `spear_rover` package, as well as the configuration files in [spear_rover/config/move_base](https://github.com/UofA-SPEAR/software/tree/master/spear_rover/config/move_base).
 
 ## Localization
 
