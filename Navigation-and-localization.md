@@ -22,21 +22,21 @@ A costmap is configurable mainly through its set of *layers*, but I don't know m
 The important thing about a costmap is that it can have various sensors associated with it, which add or remove obstacles from the map.
 
 `move_base` uses two costmaps, which are hard-coded to be called `global_costmap` and `local_costmap`.
-The `global_costmap` is used by the *planner*, which performs high-level path planning, and the `local_costmap` is used by the *controller*, which generates wheel movements to roughly follow the global plan while taking into account robot dynamics obstacles.
-The planner and the controller are more commonly known as the global planner and the local planner, respectively.
+The `global_costmap` is used by the *global planner*, which performs high-level path planning, and the `local_costmap` is used by the *local planner*, which generates wheel movements to roughly follow the global plan while taking into account robot dynamics and obstacles.
+The global planner and the local planner are sometimes referred to in the source code as the *planner* and the *controller* (unless I'm misreading the source code).
 
 By default, the global planner is `navfn/NavfnROS` and the local planner is `base_local_planner/TrajectoryPlannerROS`.
-These can be changed by setting the `base_global_planner` and `base_local_planner` parameters to `move_base`.
+These can be changed by setting the `base_global_planner` and `base_local_planner` parameters in `move_base`.
 
 #### Configuring and launching the components
 
 The navigation stack is launched by launching the `move_base` node with an enormous amount of parameters in various namespaces.
-Suppose that the `move_base` node launches in a namespace `/move_base`.
+Suppose that the `move_base` node is launched in the global namespace and named `move_base`.
 Then,
 
 - Parameters of `move_base` itself (e.g. `base_local_planner`, `base_global_planner`) go under `/move_base`.
-- Parameters of the local costmap (e.g. `global_frame`, `plugins`) go under `/move_base/local_costmap`, and parameters of the global costmap go under '/move_base/global_costmap'.
-  Parameters of a specific layer of the a costmap go under `/move_base/<costmap>/<layer-name>`.
+- Parameters of the local costmap (e.g. `global_frame`, `plugins`) go under `/move_base/local_costmap`, and parameters of the global costmap go under `/move_base/global_costmap`.
+  Parameters of a specific layer of a costmap go under `/move_base/<costmap>/<layer-name>`.
 - Parameters of the global and local planners (e.g. `allow_unknown`, `xy_goal_tolerance`) go into a namespace which depends on what planner is being used.
   For example, if `navfn/NavfnROS` is being used as the global planner, then its parameters go under `/move_base/NavfnROS`.
 
@@ -84,6 +84,26 @@ move_base:
 
 In practice, this configuration is usually loaded from multiple yaml files.
 See the launch file [move_base.launch](https://github.com/UofA-SPEAR/software/blob/master/spear_rover/launch/move_base.launch) in the `spear_rover` package, as well as the configuration files in [spear_rover/config/move_base](https://github.com/UofA-SPEAR/software/tree/master/spear_rover/config/move_base).
+
+#### List of parameters
+
+Finding out which parameters can be configured for each component is a lot trickier than it should be.
+Not all parameters are documented, and `move_base` tries to be smart and move parameters around if necessary, which makes it tricky to read code produced by other groups.
+In theory, the following sources list the parameters:
+
+- move_base: https://wiki.ros.org/move_base#Parameters
+- Costmaps: https://wiki.ros.org/costmap_2d#costmap_2d.2Flayered.Parameters
+- Costmap layers
+  - static: https://wiki.ros.org/costmap_2d/hydro/staticmap
+  - obstacle: https://wiki.ros.org/costmap_2d/hydro/obstacles
+  - inflation: https://wiki.ros.org/costmap_2d/hydro/inflation
+- Local planner (default): https://wiki.ros.org/base_local_planner#Parameters
+- Global planner (default): https://wiki.ros.org/navfn#Parameters
+
+If a parameter is being used that doesn't show up in the preceding lists, it's probably undocumented and you'll need to go to the source code to figure out what it is.
+The code can be found here: https://github.com/ros-planning/navigation.
+As a quick note, the code for individual costmap layers is found in the `costmap_2d/plugins` directory.
+
 
 ## Localization
 
